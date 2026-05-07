@@ -1,0 +1,21 @@
+# WordPress
+wp-config.php
+wp-content/uploads/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if ever added)
+node_modules/
+npm-debug.log
+
+# Build artifacts
+*.zip

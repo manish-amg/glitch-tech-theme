@@ -1,0 +1,13 @@
+/*
+Theme Name: Glitch Tech
+Theme URI: https://theglitchtech.com
+Author: Glitch Tech Pvt. Ltd.
+Author URI: https://theglitchtech.com
+Description: Custom WordPress theme for Glitch Tech — Kathmandu's creative digital agency. Built with performance, SEO, and immersive UI in mind.
+Version: 1.0.0
+License: Proprietary
+Text Domain: glitch-tech
+*/
+
+/* Import main stylesheet */
+@import url('assets/css/main.css');
