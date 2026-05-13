@@ -148,6 +148,8 @@ function gt_register_meta_boxes() {
     add_meta_box( 'gt-team-meta', __( 'Team Member Details', 'glitch-tech' ), 'gt_team_meta_box', 'team_member', 'normal', 'high' );
     // Testimonial fields
     add_meta_box( 'gt-testimonial-meta', __( 'Testimonial Details', 'glitch-tech' ), 'gt_testimonial_meta_box', 'testimonial', 'normal', 'high' );
+    // Service page meta (for pages using service template)
+    add_meta_box( 'gt-service-meta', __( 'Service Page Details', 'glitch-tech' ), 'gt_service_meta_box', 'page', 'normal', 'high' );
 }
 add_action( 'add_meta_boxes', 'gt_register_meta_boxes' );
 
@@ -198,8 +200,29 @@ function gt_testimonial_meta_box( $post ) {
     $fields = [
         'client_name'     => __( 'Client Name', 'glitch-tech' ),
         'company'         => __( 'Company', 'glitch-tech' ),
+        'role'            => __( 'Role / Title', 'glitch-tech' ),
         'rating'          => __( 'Rating (1–5)', 'glitch-tech' ),
         'client_image_url'=> __( 'Client Image URL', 'glitch-tech' ),
+        'video_url'       => __( 'Video Testimonial URL (YouTube/Vimeo embed)', 'glitch-tech' ),
+    ];
+    gt_render_meta_fields( $post->ID, $fields );
+}
+
+// --- Service Page Meta Box ---
+function gt_service_meta_box( $post ) {
+    // Only show for pages using the service template
+    $template = get_post_meta( $post->ID, '_wp_page_template', true );
+    if ( 'single-service.php' !== $template && 'page-services.php' !== $template ) {
+        echo '<p style="color:#888;font-size:13px;">' . esc_html__( 'Assign the "Service Detail" page template to enable these fields.', 'glitch-tech' ) . '</p>';
+        return;
+    }
+    wp_nonce_field( 'gt_service_save', 'gt_service_nonce' );
+    $fields = [
+        'service_icon'   => __( 'Service Icon (SVG/emoji)', 'glitch-tech' ),
+        'service_tagline'=> __( 'Service Tagline', 'glitch-tech' ),
+        'service_process'=> __( 'Process Steps (JSON: [{"step":"01","title":"...","desc":"..."}])', 'glitch-tech' ),
+        'service_pricing'=> __( 'Pricing Tiers (JSON: [{"name":"...","price":"...","features":[]}])', 'glitch-tech' ),
+        'service_faq'    => __( 'FAQs (JSON: [{"q":"...","a":"..."}])', 'glitch-tech' ),
     ];
     gt_render_meta_fields( $post->ID, $fields );
 }
@@ -209,7 +232,7 @@ function gt_render_meta_fields( $post_id, $fields ) {
     echo '<div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; padding: 8px 0;">';
     foreach ( $fields as $key => $label ) {
         $value = get_post_meta( $post_id, '_gt_' . $key, true );
-        $long  = in_array( $key, [ 'challenge', 'solution', 'results', 'results_stats', 'bio_short' ], true );
+        $long  = in_array( $key, [ 'challenge', 'solution', 'results', 'results_stats', 'bio_short', 'service_process', 'service_pricing', 'service_faq', 'goals', 'target_audience' ], true );
         echo '<div style="margin-bottom: 16px;">';
         echo '<label style="display:block;font-weight:600;margin-bottom:6px;font-size:13px;color:#1e1e1e">' . esc_html( $label ) . '</label>';
         if ( $long ) {
@@ -237,7 +260,9 @@ function gt_save_meta( $post_id ) {
         // Team
         'role', 'linkedin_url', 'twitter_url', 'bio_short',
         // Testimonial
-        'company', 'rating', 'client_image_url',
+        'company', 'rating', 'client_image_url', 'video_url',
+        // Service page
+        'service_icon', 'service_tagline',
         // shared
         'client', 'client_name_t',
     ];
@@ -248,8 +273,8 @@ function gt_save_meta( $post_id ) {
             update_post_meta( $post_id, '_gt_' . $field, sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) );
         }
     }
-    // Long text fields
-    foreach ( [ 'challenge', 'solution', 'results', 'results_stats', 'bio_short' ] as $field ) {
+    // Long text fields (JSON + textarea)
+    foreach ( [ 'challenge', 'solution', 'results', 'results_stats', 'bio_short', 'service_process', 'service_pricing', 'service_faq', 'goals', 'target_audience' ] as $field ) {
         $key = 'gt_' . $field;
         if ( isset( $_POST[ $key ] ) ) {
             update_post_meta( $post_id, '_gt_' . $field, wp_kses_post( wp_unslash( $_POST[ $key ] ) ) );

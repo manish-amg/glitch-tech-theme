@@ -150,11 +150,16 @@ $related = get_posts( [
         </div>
     </section>
 
-    <!-- Related projects -->
+    <!-- Related / More Work -->
     <?php if ( ! empty( $related ) ) : ?>
         <section class="gt-section-sm gt-bg-dark" style="border-top:1px solid var(--gt-border)">
             <div class="gt-container">
-                <h3 class="gt-h3" style="margin-bottom:40px"><?php esc_html_e( 'More Projects', 'glitch-tech' ); ?></h3>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:40px;">
+                    <h3 class="gt-h3" style="margin:0"><?php esc_html_e( 'More Work', 'glitch-tech' ); ?></h3>
+                    <a href="<?php echo esc_url( get_post_type_archive_link( 'portfolio' ) ); ?>" class="gt-btn gt-btn--ghost gt-btn--sm">
+                        <?php esc_html_e( 'View All Projects →', 'glitch-tech' ); ?>
+                    </a>
+                </div>
                 <div class="gt-portfolio-grid">
                     <?php
                     foreach ( $related as $related_post ) :
@@ -164,6 +169,14 @@ $related = get_posts( [
                     wp_reset_postdata();
                     ?>
                 </div>
+            </div>
+        </section>
+    <?php else : ?>
+        <section class="gt-section-sm" style="border-top:1px solid var(--gt-border);text-align:center">
+            <div class="gt-container">
+                <a href="<?php echo esc_url( get_post_type_archive_link( 'portfolio' ) ); ?>" class="gt-btn gt-btn--primary">
+                    <?php esc_html_e( '← Back to All Work', 'glitch-tech' ); ?>
+                </a>
             </div>
         </section>
     <?php endif; ?>

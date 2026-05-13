@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WordPress eXtended RSS (WXR) export for Glitch Tech demo content -->
+<!-- Import via: Tools → Import → WordPress Importer -->
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/">
+
+<channel>
+	<title>Glitch Tech</title>
+	<link>https://theglitchtech.com</link>
+	<description>We Break the Boring</description>
+	<pubDate>Tue, 01 Jan 2025 00:00:00 +0000</pubDate>
+	<language>en-US</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://theglitchtech.com</wp:base_site_url>
+	<wp:base_blog_url>https://theglitchtech.com</wp:base_blog_url>
+
+	<wp:author>
+		<wp:author_id>1</wp:author_id>
+		<wp:author_login>admin</wp:author_login>
+		<wp:author_email>hello@theglitchtech.com</wp:author_email>
+		<wp:author_display_name>Glitch Tech</wp:author_display_name>
+		<wp:author_first_name>Glitch</wp:author_first_name>
+		<wp:author_last_name>Tech</wp:author_last_name>
+	</wp:author>
+
+	<!-- ===== PORTFOLIO ITEMS ===== -->
+
+	<item>
+		<title>FuelX — Brand Identity &amp; Campaign</title>
+		<link>https://theglitchtech.com/work/fuelx-brand-identity/</link>
+		<pubDate>Mon, 15 Jan 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[We built FuelX's complete brand identity from scratch — logo, color system, typography, social templates, and a 3-month launch campaign that drove 40K followers in 90 days.]]></content:encoded>
+		<excerpt:encoded><![CDATA[Complete brand identity and social media launch campaign for Nepal's fastest-growing energy drink brand.]]></excerpt:encoded>
+		<wp:post_date>2025-01-15 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>portfolio</wp:post_type>
+		<wp:post_name>fuelx-brand-identity</wp:post_name>
+		<category domain="portfolio_category" nicename="brand-identity"><![CDATA[Brand Identity]]></category>
+		<wp:postmeta>
+			<wp:meta_key>_gt_client_name</wp:meta_key>
+			<wp:meta_value><![CDATA[FuelX Energy Drinks]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_services_used</wp:meta_key>
+			<wp:meta_value><![CDATA[Brand Identity, Social Media, Meta Ads]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_year_completed</wp:meta_key>
+			<wp:meta_value><![CDATA[2024]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_challenge</wp:meta_key>
+			<wp:meta_value><![CDATA[FuelX had zero brand presence entering a saturated market. They needed to stand out instantly and build a loyal following from day one.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_solution</wp:meta_key>
+			<wp:meta_value><![CDATA[We created a bold, high-contrast visual identity with electric cyan and jet black. The launch campaign featured 90 days of original social content, influencer partnerships, and targeted Meta Ads.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results</wp:meta_key>
+			<wp:meta_value><![CDATA[40K Instagram followers in 90 days. 3.2% average engagement rate. 280% ROAS on Meta Ads campaign.]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>NepalTech Hub — Website Redesign</title>
+		<link>https://theglitchtech.com/work/nepaltech-hub-website/</link>
+		<pubDate>Fri, 01 Nov 2024 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[A full website redesign for Kathmandu's largest tech community. We built a custom WordPress site with event management, membership portal, and a resource library.]]></content:encoded>
+		<excerpt:encoded><![CDATA[Full website redesign with event management and membership portal for Nepal's leading tech community.]]></excerpt:encoded>
+		<wp:post_date>2024-11-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>portfolio</wp:post_type>
+		<wp:post_name>nepaltech-hub-website</wp:post_name>
+		<category domain="portfolio_category" nicename="web-development"><![CDATA[Web Development]]></category>
+		<wp:postmeta>
+			<wp:meta_key>_gt_client_name</wp:meta_key>
+			<wp:meta_value><![CDATA[NepalTech Hub]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_services_used</wp:meta_key>
+			<wp:meta_value><![CDATA[Web Development, UI/UX Design, SEO]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_year_completed</wp:meta_key>
+			<wp:meta_value><![CDATA[2024]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_project_url</wp:meta_key>
+			<wp:meta_value><![CDATA[https://nepaltechhub.com]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_challenge</wp:meta_key>
+			<wp:meta_value><![CDATA[Their old site was a 2015 Bootstrap template — slow, not mobile-friendly, impossible to update. Events were managed in a spreadsheet.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_solution</wp:meta_key>
+			<wp:meta_value><![CDATA[Custom WordPress build with The Events Calendar, a members-only resource section, and full editorial control. Optimised to score 95+ on PageSpeed.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results</wp:meta_key>
+			<wp:meta_value><![CDATA[PageSpeed score: 96. Bounce rate dropped 38%. Event registrations up 210% vs old site.]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>Sasto Sauda — Performance Marketing</title>
+		<link>https://theglitchtech.com/work/sasto-sauda-performance-marketing/</link>
+		<pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[6-month Google + Meta performance marketing campaign for Nepal's largest e-commerce marketplace.]]></content:encoded>
+		<excerpt:encoded><![CDATA[6-month performance marketing campaign delivering 4.1x ROAS for Nepal's largest e-commerce platform.]]></excerpt:encoded>
+		<wp:post_date>2024-07-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>portfolio</wp:post_type>
+		<wp:post_name>sasto-sauda-performance-marketing</wp:post_name>
+		<category domain="portfolio_category" nicename="digital-marketing"><![CDATA[Digital Marketing]]></category>
+		<wp:postmeta>
+			<wp:meta_key>_gt_client_name</wp:meta_key>
+			<wp:meta_value><![CDATA[Sasto Sauda Pvt. Ltd.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_services_used</wp:meta_key>
+			<wp:meta_value><![CDATA[Google Ads, Meta Ads, Analytics, CRO]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_year_completed</wp:meta_key>
+			<wp:meta_value><![CDATA[2024]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_challenge</wp:meta_key>
+			<wp:meta_value><![CDATA[Ad spend was bleeding — 1.4x ROAS on Meta and flat Google campaigns. The team was running the same creative for 8 months with no testing framework.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_solution</wp:meta_key>
+			<wp:meta_value><![CDATA[Rebuilt campaigns from scratch with structured testing — separate ad sets by objective, dynamic creative, and weekly creative refreshes. Introduced Google Performance Max for catalog-based shopping.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results</wp:meta_key>
+			<wp:meta_value><![CDATA[ROAS improved from 1.4x to 4.1x in 6 months. CPA dropped 62%. Monthly ad revenue grew from NPR 4.2M to NPR 17.8M.]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- ===== CASE STUDIES ===== -->
+
+	<item>
+		<title>How We Grew FuelX to 40K Followers in 90 Days</title>
+		<link>https://theglitchtech.com/case-studies/fuelx-social-media-growth/</link>
+		<pubDate>Mon, 20 Jan 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[A detailed look at our content strategy, influencer partnerships, and paid social approach that built FuelX's social media presence from zero to 40,000 followers in just 90 days.]]></content:encoded>
+		<excerpt:encoded><![CDATA[From zero to 40K followers in 90 days — the complete social media strategy behind FuelX's explosive launch.]]></excerpt:encoded>
+		<wp:post_date>2025-01-20 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>case_study</wp:post_type>
+		<wp:post_name>fuelx-social-media-growth</wp:post_name>
+		<category domain="industry" nicename="fmcg"><![CDATA[FMCG]]></category>
+		<wp:postmeta>
+			<wp:meta_key>_gt_client</wp:meta_key>
+			<wp:meta_value><![CDATA[FuelX Energy Drinks]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_industry</wp:meta_key>
+			<wp:meta_value><![CDATA[FMCG / Beverages]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_challenge</wp:meta_key>
+			<wp:meta_value><![CDATA[FuelX launched with no brand awareness, zero social following, and a tight 90-day window before national retail distribution.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_solution</wp:meta_key>
+			<wp:meta_value><![CDATA[We executed a 3-pillar strategy: (1) Bold original content at 2x/day on Instagram and TikTok, (2) Micro-influencer seeding with 45 Nepali creators in the fitness/lifestyle niche, (3) Meta Ads retargeting profile visitors with video content.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results_headline</wp:meta_key>
+			<wp:meta_value><![CDATA[40,000 followers. 280% ROAS. Market leader in 90 days.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results_stats</wp:meta_key>
+			<wp:meta_value><![CDATA[[{"label":"Instagram Followers","value":"40,000+"},{"label":"TikTok Views","value":"2.1M"},{"label":"Meta Ads ROAS","value":"2.8x"},{"label":"Engagement Rate","value":"3.2%"}]]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>4.1x ROAS: How We Fixed Sasto Sauda's Paid Ads</title>
+		<link>https://theglitchtech.com/case-studies/sasto-sauda-roas/</link>
+		<pubDate>Mon, 05 Aug 2024 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[A detailed breakdown of the campaign restructure that transformed Sasto Sauda's paid advertising from a cost centre into their most profitable growth channel.]]></content:encoded>
+		<excerpt:encoded><![CDATA[How a complete Google and Meta campaign restructure took ROAS from 1.4x to 4.1x for Nepal's biggest e-commerce platform.]]></excerpt:encoded>
+		<wp:post_date>2024-08-05 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>case_study</wp:post_type>
+		<wp:post_name>sasto-sauda-roas</wp:post_name>
+		<category domain="industry" nicename="ecommerce"><![CDATA[E-Commerce]]></category>
+		<wp:postmeta>
+			<wp:meta_key>_gt_client</wp:meta_key>
+			<wp:meta_value><![CDATA[Sasto Sauda Pvt. Ltd.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_industry</wp:meta_key>
+			<wp:meta_value><![CDATA[E-Commerce / Retail]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results_headline</wp:meta_key>
+			<wp:meta_value><![CDATA[4.1x ROAS. 62% lower CPA. NPR 17.8M in monthly ad revenue.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_results_stats</wp:meta_key>
+			<wp:meta_value><![CDATA[[{"label":"ROAS","value":"4.1x"},{"label":"CPA Reduction","value":"62%"},{"label":"Monthly Ad Revenue","value":"NPR 17.8M"},{"label":"Campaign Duration","value":"6 months"}]]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- ===== BLOG POSTS ===== -->
+
+	<item>
+		<title>Why Most Nepali Brands Are Wasting Their Meta Ad Budget</title>
+		<link>https://theglitchtech.com/blog/nepal-meta-ads-mistakes/</link>
+		<pubDate>Mon, 03 Feb 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[<p>Running Meta Ads without a testing framework is like driving blind. Here are the 5 most expensive mistakes we see Nepali businesses making — and how to fix them.</p>
+<h2>1. Boosting Posts Instead of Running Real Campaigns</h2>
+<p>The "Boost" button is designed for simplicity, not performance. You're paying Meta to show your post to people who are slightly more likely to react — not to buy. Real campaigns let you optimise for conversions, website traffic, or leads.</p>
+<h2>2. Running the Same Creative for Months</h2>
+<p>Ad fatigue kills ROAS. If you're not refreshing creative every 2–4 weeks, your frequency is climbing and your CTR is dropping. We rotate a minimum of 3–5 creative variations per ad set.</p>
+<h2>3. No Separation Between Objectives</h2>
+<p>Awareness campaigns and retargeting campaigns should never share an ad set. If you mix them, the algorithm will optimise for the cheapest outcome — usually impressions, not sales.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[The 5 most expensive Meta Ads mistakes we see Nepali businesses making — and how to fix each one.]]></excerpt:encoded>
+		<wp:post_date>2025-02-03 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>post</wp:post_type>
+		<wp:post_name>nepal-meta-ads-mistakes</wp:post_name>
+		<category domain="category" nicename="digital-marketing"><![CDATA[Digital Marketing]]></category>
+	</item>
+
+	<item>
+		<title>How to Build a Brand That Doesn't Look Like Every Other Nepali Startup</title>
+		<link>https://theglitchtech.com/blog/brand-differentiation-nepal/</link>
+		<pubDate>Thu, 16 Jan 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[<p>Most Nepali startups look identical: blue or red logo, generic mission statement, stock photos. Here's how to actually stand out.</p>
+<h2>Start With a Contrarian Position</h2>
+<p>What does every brand in your category say? Say the opposite. Or at least say something different. If everyone says "trusted" and "reliable", lean into speed, transparency, or boldness.</p>
+<h2>Your Visual Identity Should Feel Like a Decision</h2>
+<p>Choosing red because "it's energetic" or blue because "it's professional" isn't a brand strategy. Start with your target audience's aspirations and work backwards to visual language that resonates with them specifically.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Why most Nepali startups look identical — and the brand strategy framework we use to create lasting differentiation.]]></excerpt:encoded>
+		<wp:post_date>2025-01-16 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>post</wp:post_type>
+		<wp:post_name>brand-differentiation-nepal</wp:post_name>
+		<category domain="category" nicename="branding"><![CDATA[Branding]]></category>
+	</item>
+
+	<item>
+		<title>The Complete SEO Checklist for Nepali Businesses (2025)</title>
+		<link>https://theglitchtech.com/blog/nepal-seo-checklist-2025/</link>
+		<pubDate>Fri, 03 Jan 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[<p>Ranking on Google in Nepal is still underutilised. Here's what you need to win in 2025.</p>
+<h2>Technical SEO</h2>
+<ul><li>PageSpeed score 90+ on mobile</li><li>Core Web Vitals: LCP under 2.5s, CLS under 0.1</li><li>HTTPS everywhere</li><li>Sitemap submitted to Google Search Console</li><li>Schema markup (LocalBusiness for local businesses)</li></ul>
+<h2>On-Page SEO</h2>
+<ul><li>One primary keyword per page</li><li>Keyword in title, H1, first paragraph, URL slug</li><li>Meta description under 160 characters</li><li>Internal linking between related content</li></ul>]]></content:encoded>
+		<excerpt:encoded><![CDATA[The complete technical and content SEO checklist every Nepali business needs to rank on Google in 2025.]]></excerpt:encoded>
+		<wp:post_date>2025-01-03 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>post</wp:post_type>
+		<wp:post_name>nepal-seo-checklist-2025</wp:post_name>
+		<category domain="category" nicename="seo"><![CDATA[SEO]]></category>
+	</item>
+
+	<!-- ===== TEAM MEMBERS ===== -->
+
+	<item>
+		<title>Suyash Maharjan</title>
+		<link>https://theglitchtech.com/team/suyash-maharjan/</link>
+		<pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[Co-founder and CEO of Glitch Tech. 6 years in digital marketing. Former Head of Growth at a Kathmandu-based fintech startup.]]></content:encoded>
+		<wp:post_date>2024-01-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>team_member</wp:post_type>
+		<wp:post_name>suyash-maharjan</wp:post_name>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:postmeta>
+			<wp:meta_key>_gt_role</wp:meta_key>
+			<wp:meta_value><![CDATA[Co-Founder & CEO]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_linkedin_url</wp:meta_key>
+			<wp:meta_value><![CDATA[https://www.linkedin.com/in/suyash-maharjan/]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_bio_short</wp:meta_key>
+			<wp:meta_value><![CDATA[6 years building brands and growth systems for Nepali businesses. Obsessed with data, bold creative, and winning for clients.]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>Priya Shrestha</title>
+		<link>https://theglitchtech.com/team/priya-shrestha/</link>
+		<pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[Creative Director with 8 years of design experience across brand identity, motion, and digital campaigns.]]></content:encoded>
+		<wp:post_date>2024-01-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>team_member</wp:post_type>
+		<wp:post_name>priya-shrestha</wp:post_name>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:postmeta>
+			<wp:meta_key>_gt_role</wp:meta_key>
+			<wp:meta_value><![CDATA[Creative Director]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_bio_short</wp:meta_key>
+			<wp:meta_value><![CDATA[8 years making brands look unforgettable. Alumni of design schools in Kathmandu and Bangalore. Believes every pixel has a purpose.]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<!-- ===== TESTIMONIALS ===== -->
+
+	<item>
+		<title>Ravi Sharma</title>
+		<link>https://theglitchtech.com/testimonials/ravi-sharma/</link>
+		<pubDate>Mon, 01 Jan 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[Glitch Tech didn't just build us a website — they built us a growth engine. Our leads from the site tripled in the first month after launch. These guys actually get business, not just design.]]></content:encoded>
+		<excerpt:encoded><![CDATA[Glitch Tech didn't just build us a website — they built us a growth engine. Our leads from the site tripled in the first month.]]></excerpt:encoded>
+		<wp:post_date>2025-01-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>testimonial</wp:post_type>
+		<wp:post_name>ravi-sharma</wp:post_name>
+		<wp:postmeta>
+			<wp:meta_key>_gt_company</wp:meta_key>
+			<wp:meta_value><![CDATA[NepalTech Hub]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_role</wp:meta_key>
+			<wp:meta_value><![CDATA[Executive Director]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_rating</wp:meta_key>
+			<wp:meta_value><![CDATA[5]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>Anita Koirala</title>
+		<link>https://theglitchtech.com/testimonials/anita-koirala/</link>
+		<pubDate>Sat, 01 Feb 2025 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[Our Meta ad ROAS went from 1.2x to 4.1x in 6 months. I was skeptical at first, but the results speak for themselves. Glitch Tech are genuinely the best digital marketing team in Nepal.]]></content:encoded>
+		<excerpt:encoded><![CDATA[Our Meta ad ROAS went from 1.2x to 4.1x in 6 months. Genuinely the best digital marketing team in Nepal.]]></excerpt:encoded>
+		<wp:post_date>2025-02-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>testimonial</wp:post_type>
+		<wp:post_name>anita-koirala</wp:post_name>
+		<wp:postmeta>
+			<wp:meta_key>_gt_company</wp:meta_key>
+			<wp:meta_value><![CDATA[Sasto Sauda Pvt. Ltd.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_role</wp:meta_key>
+			<wp:meta_value><![CDATA[Head of Marketing]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_rating</wp:meta_key>
+			<wp:meta_value><![CDATA[5]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>Bikash Tamang</title>
+		<link>https://theglitchtech.com/testimonials/bikash-tamang/</link>
+		<pubDate>Sun, 01 Dec 2024 00:00:00 +0000</pubDate>
+		<dc:creator>admin</dc:creator>
+		<content:encoded><![CDATA[We launched with zero brand presence. In 90 days, Glitch Tech built us to 40K followers and made our product feel like a global brand. The creative quality is genuinely world-class.]]></content:encoded>
+		<excerpt:encoded><![CDATA[We launched with zero brand presence. In 90 days, Glitch Tech built us to 40K followers and made our product feel like a global brand.]]></excerpt:encoded>
+		<wp:post_date>2024-12-01 00:00:00</wp:post_date>
+		<wp:post_status>publish</wp:post_status>
+		<wp:post_type>testimonial</wp:post_type>
+		<wp:post_name>bikash-tamang</wp:post_name>
+		<wp:postmeta>
+			<wp:meta_key>_gt_company</wp:meta_key>
+			<wp:meta_value><![CDATA[FuelX Energy Drinks]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_role</wp:meta_key>
+			<wp:meta_value><![CDATA[Founder & CEO]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key>_gt_rating</wp:meta_key>
+			<wp:meta_value><![CDATA[5]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+</channel>
+</rss>

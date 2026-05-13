@@ -1,0 +1,62 @@
+name: Deploy Glitch Tech Theme to GoDaddy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # Allow manual trigger from GitHub UI
+
+jobs:
+  deploy:
+    name: Deploy via FTP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy theme via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server:     ${{ secrets.FTP_HOST }}
+          username:   ${{ secrets.FTP_USER }}
+          password:   ${{ secrets.FTP_PASSWORD }}
+          port:       21
+          local-dir:  ./
+          server-dir: /public_html/wp-content/themes/glitch-tech-theme/
+          exclude: |
+            **/.git*
+            **/.DS_Store
+            **/node_modules/**
+            **/deploy/**
+            **/*.md
+            **/README*
+            **/.gitignore
+            **/package*.json
+
+      - name: Notify deployment complete
+        if: success()
+        run: echo "✅ Glitch Tech theme deployed successfully to GoDaddy!"
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "❌ Deployment failed — check FTP credentials in GitHub Secrets"
+
+# =========================================================
+# SETUP INSTRUCTIONS:
+# =========================================================
+# 1. In GitHub: Settings → Secrets → Actions → New repository secret
+#
+# Add these 3 secrets:
+#   FTP_HOST     → your domain (e.g. theglitchtech.com) or GoDaddy FTP host
+#   FTP_USER     → your cPanel FTP username
+#   FTP_PASSWORD → your cPanel FTP password
+#
+# 2. Get FTP credentials from GoDaddy:
+#    cPanel → FTP Accounts → Create FTP Account
+#    Or use the primary cPanel username/password.
+#
+# 3. GoDaddy FTP host is usually your domain name or:
+#    files.theglitchtech.com (check in GoDaddy cPanel → FTP Accounts)
+#
+# 4. Push to main branch to trigger deployment automatically.
+#    Or go to Actions tab → select this workflow → Run workflow.

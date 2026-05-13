@@ -57,55 +57,18 @@ function gt_handle_contact() {
         wp_send_json_error( [ 'message' => __( 'Database error. Please try again.', 'glitch-tech' ) ] );
     }
 
-    // Send notification email to agency
-    $to      = 'hello@theglitchtech.com';
-    $subject = 'New Lead: ' . $name . ' — ' . $service;
-    $headers = [ 'Content-Type: text/html; charset=UTF-8', 'From: Glitch Tech Website <noreply@theglitchtech.com>' ];
-    $body    = gt_contact_email_template( $name, $email, $phone, $company, $service, $message, $budget );
-    wp_mail( $to, $subject, $body, $headers );
+    $lead_data = compact( 'name', 'email', 'phone', 'company', 'service', 'message', 'budget' );
 
-    // Send confirmation to client
-    $client_subject = 'We got your message — Glitch Tech';
-    $client_body    = '<div style="font-family:sans-serif;max-width:600px;margin:auto;background:#0A0A0A;color:#fff;padding:40px;border-radius:8px">';
-    $client_body   .= '<h2 style="color:#FF3B3B;font-size:24px">Thanks, ' . esc_html( $name ) . '!</h2>';
-    $client_body   .= '<p style="color:#888;line-height:1.7">We\'ve received your message and will get back to you within <strong style="color:#fff">24 hours</strong>.</p>';
-    $client_body   .= '<p style="color:#888">In the meantime, check out our work at <a href="https://theglitchtech.com/work/" style="color:#00E5CC">theglitchtech.com/work</a></p>';
-    $client_body   .= '<p style="color:#555;font-size:13px;margin-top:40px">— The Glitch Tech Team | hello@theglitchtech.com</p>';
-    $client_body   .= '</div>';
-    wp_mail( $email, $client_subject, $client_body, $headers );
+    // Branded HTML email to agency
+    gt_notify_new_lead( $lead_data );
+
+    // Confirmation email to lead
+    gt_notify_lead_client( $lead_data );
+
+    // Slack notification (if configured)
+    gt_slack_notify( $lead_data );
 
     wp_send_json_success( [ 'message' => __( 'Message sent successfully!', 'glitch-tech' ) ] );
-}
-
-function gt_contact_email_template( $name, $email, $phone, $company, $service, $message, $budget ) {
-    ob_start();
-    ?>
-    <div style="font-family:sans-serif;max-width:600px;margin:auto;background:#0A0A0A;color:#fff;padding:40px;border-radius:8px">
-        <div style="border-bottom:2px solid #FF3B3B;padding-bottom:20px;margin-bottom:30px">
-            <h2 style="color:#FF3B3B;margin:0;font-size:22px">New Lead from theglitchtech.com</h2>
-        </div>
-        <table style="width:100%;border-collapse:collapse">
-            <?php
-            $rows = compact( 'name', 'email', 'phone', 'company', 'service', 'budget' );
-            foreach ( $rows as $label => $value ) :
-                if ( empty( $value ) ) continue;
-                ?>
-                <tr>
-                    <td style="padding:10px 0;color:#888;font-size:13px;width:120px;text-transform:uppercase;letter-spacing:1px"><?php echo esc_html( ucfirst( $label ) ); ?></td>
-                    <td style="padding:10px 0;color:#fff;font-size:15px"><?php echo esc_html( $value ); ?></td>
-                </tr>
-            <?php endforeach; ?>
-            <tr>
-                <td style="padding:10px 0;color:#888;font-size:13px;text-transform:uppercase;letter-spacing:1px;vertical-align:top">Message</td>
-                <td style="padding:10px 0;color:#fff;font-size:15px;line-height:1.7"><?php echo nl2br( esc_html( $message ) ); ?></td>
-            </tr>
-        </table>
-        <p style="color:#555;font-size:12px;margin-top:40px;border-top:1px solid #1E1E1E;padding-top:20px">
-            Glitch Tech Lead Management System | <?php echo esc_html( date( 'Y-m-d H:i:s' ) ); ?>
-        </p>
-    </div>
-    <?php
-    return ob_get_clean();
 }
 
 // =========================================================
@@ -172,7 +135,7 @@ function gt_handle_onboarding() {
         [ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d' ]
     );
 
-    $headers = [ 'Content-Type: text/html; charset=UTF-8', 'From: Glitch Tech <noreply@theglitchtech.com>' ];
+    $headers = [ 'Content-Type: text/html; charset=UTF-8', 'From: Glitch Tech <hello@theglitchtech.com>' ];
 
     // Agency notification
     wp_mail(
@@ -182,14 +145,13 @@ function gt_handle_onboarding() {
         $headers
     );
 
-    // Client confirmation
+    // Client confirmation using notification helper
     if ( ! empty( $email ) ) {
-        wp_mail(
-            $email,
-            'Your Project Brief — Glitch Tech',
-            '<div style="font-family:sans-serif;max-width:600px;margin:auto;background:#0A0A0A;color:#fff;padding:40px;border-radius:8px"><h2 style="color:#FF3B3B">Welcome to Glitch Tech!</h2><p style="color:#888;line-height:1.7">We\'ve received your project brief for <strong style="color:#fff">' . esc_html( $business_name ) . '</strong>. Our team will review your requirements and reach out within <strong style="color:#00E5CC">48 hours</strong> with a customized proposal.</p><p style="color:#555;font-size:12px;margin-top:40px">Glitch Tech Pvt. Ltd. | hello@theglitchtech.com | Lalitpur, Kathmandu, Nepal</p></div>',
-            $headers
-        );
+        gt_notify_lead_client( [
+            'name'    => $business_name,
+            'email'   => $email,
+            'service' => $service_required,
+        ] );
     }
 
     wp_send_json_success( [ 'message' => __( 'Brief submitted successfully!', 'glitch-tech' ) ] );

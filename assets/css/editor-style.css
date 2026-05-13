@@ -1,0 +1,244 @@
+/**
+ * Glitch Tech — Gutenberg Editor Styles
+ * Mirrors .gt-prose and brand typography for a WYSIWYG experience.
+ *
+ * @package GlitchTech
+ */
+
+/* Editor body background */
+.editor-styles-wrapper {
+    background-color: #111111;
+    color: #f0f0f0;
+}
+
+/* Typography base */
+.editor-styles-wrapper,
+.editor-styles-wrapper p {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #c8c8c8;
+}
+
+/* Headings */
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+    font-family: 'Syne', 'DM Sans', sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+}
+
+.editor-styles-wrapper h1 { font-size: clamp(32px, 5vw, 56px); }
+.editor-styles-wrapper h2 { font-size: clamp(26px, 4vw, 44px); }
+.editor-styles-wrapper h3 { font-size: clamp(20px, 3vw, 32px); }
+.editor-styles-wrapper h4 { font-size: 20px; }
+.editor-styles-wrapper h5 { font-size: 16px; }
+.editor-styles-wrapper h6 { font-size: 14px; color: #888888; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Links */
+.editor-styles-wrapper a {
+    color: #00E5CC;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.editor-styles-wrapper a:hover {
+    color: #FF3B3B;
+}
+
+/* Strong / Em */
+.editor-styles-wrapper strong { color: #ffffff; font-weight: 700; }
+.editor-styles-wrapper em     { color: #aaaaaa; font-style: italic; }
+
+/* Blockquote */
+.editor-styles-wrapper blockquote {
+    border-left: 3px solid #FF3B3B;
+    margin: 2em 0;
+    padding: 16px 24px;
+    background: #0A0A0A;
+    border-radius: 0 6px 6px 0;
+    color: #aaaaaa;
+    font-size: 18px;
+    font-style: italic;
+}
+
+.editor-styles-wrapper blockquote cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-style: normal;
+    color: #666;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Code */
+.editor-styles-wrapper code,
+.editor-styles-wrapper kbd {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 0.875em;
+    background: #0A0A0A;
+    border: 1px solid #1E1E1E;
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: #00E5CC;
+}
+
+.editor-styles-wrapper pre {
+    background: #0A0A0A;
+    border: 1px solid #1E1E1E;
+    border-radius: 8px;
+    padding: 24px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #f0f0f0;
+}
+
+.editor-styles-wrapper pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: inherit;
+}
+
+/* Lists */
+.editor-styles-wrapper ul,
+.editor-styles-wrapper ol {
+    padding-left: 1.5em;
+    margin: 1em 0;
+}
+
+.editor-styles-wrapper ul li,
+.editor-styles-wrapper ol li {
+    margin-bottom: 0.4em;
+    color: #c8c8c8;
+}
+
+.editor-styles-wrapper ul { list-style: none; }
+.editor-styles-wrapper ul li { position: relative; }
+.editor-styles-wrapper ul li::before {
+    content: '—';
+    color: #FF3B3B;
+    font-weight: 700;
+    position: absolute;
+    left: -1.4em;
+}
+
+/* Tables */
+.editor-styles-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 15px;
+}
+
+.editor-styles-wrapper th {
+    background: #0A0A0A;
+    color: #888888;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid #1E1E1E;
+}
+
+.editor-styles-wrapper td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #1E1E1E;
+    color: #c8c8c8;
+    vertical-align: top;
+}
+
+.editor-styles-wrapper tr:hover td {
+    background: rgba(255, 59, 59, 0.04);
+}
+
+/* Horizontal Rule */
+.editor-styles-wrapper hr {
+    border: none;
+    border-top: 1px solid #1E1E1E;
+    margin: 2.5em 0;
+}
+
+/* Images */
+.editor-styles-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Captions */
+.editor-styles-wrapper figcaption,
+.editor-styles-wrapper .wp-element-caption {
+    color: #666;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* Gutenberg block styles */
+.editor-styles-wrapper .wp-block-separator {
+    border-color: #1E1E1E;
+}
+
+.editor-styles-wrapper .wp-block-pullquote {
+    border-top: 3px solid #FF3B3B;
+    border-bottom: 3px solid #FF3B3B;
+    padding: 24px;
+    text-align: center;
+}
+
+.editor-styles-wrapper .wp-block-pullquote blockquote {
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.editor-styles-wrapper .wp-block-button .wp-block-button__link {
+    background: #FF3B3B;
+    color: #ffffff;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 14px 28px;
+    text-decoration: none;
+}
+
+.editor-styles-wrapper .wp-block-button.is-style-outline .wp-block-button__link {
+    background: transparent;
+    border: 2px solid #FF3B3B;
+    color: #FF3B3B;
+}
+
+/* Post title */
+.editor-styles-wrapper .wp-block-post-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+/* Max width for readability */
+.editor-styles-wrapper .wp-block {
+    max-width: 720px;
+}
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+    max-width: 1100px;
+}
+.editor-styles-wrapper .wp-block[data-align="full"] {
+    max-width: none;
+}

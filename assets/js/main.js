@@ -318,4 +318,252 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // =========================================================
+  // SEARCH TABS
+  // =========================================================
+  const searchTabs = document.querySelectorAll('.gt-search-tab');
+  const tabPanels  = document.querySelectorAll('.gt-search-tab-panel');
+
+  searchTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+
+      searchTabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      tabPanels.forEach(panel => {
+        const isMatch = panel.id === 'gt-tab-' + target;
+        panel.classList.toggle('active', isMatch);
+        if (isMatch) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    });
+
+    // Keyboard: arrow keys between tabs
+    tab.addEventListener('keydown', (e) => {
+      const tabs = Array.from(searchTabs);
+      const idx  = tabs.indexOf(tab);
+      if (e.key === 'ArrowRight' && idx < tabs.length - 1) {
+        tabs[idx + 1].focus();
+        tabs[idx + 1].click();
+      } else if (e.key === 'ArrowLeft' && idx > 0) {
+        tabs[idx - 1].focus();
+        tabs[idx - 1].click();
+      }
+    });
+  });
+
+  // =========================================================
+  // PORTFOLIO LIGHTBOX
+  // =========================================================
+  (function() {
+    // Create lightbox DOM
+    const lb = document.createElement('div');
+    lb.id        = 'gt-lightbox';
+    lb.className = 'gt-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Image viewer');
+    lb.innerHTML = `
+      <div class="gt-lightbox__inner">
+        <button class="gt-lightbox__close" aria-label="Close lightbox">&times;</button>
+        <button class="gt-lightbox__nav gt-lightbox__prev" aria-label="Previous image">&#8592;</button>
+        <img class="gt-lightbox__img" src="" alt="">
+        <button class="gt-lightbox__nav gt-lightbox__next" aria-label="Next image">&#8594;</button>
+        <p class="gt-lightbox__caption"></p>
+      </div>`;
+    document.body.appendChild(lb);
+
+    const lbImg     = lb.querySelector('.gt-lightbox__img');
+    const lbCaption = lb.querySelector('.gt-lightbox__caption');
+    const lbClose   = lb.querySelector('.gt-lightbox__close');
+    const lbPrev    = lb.querySelector('.gt-lightbox__prev');
+    const lbNext    = lb.querySelector('.gt-lightbox__next');
+
+    let triggers = [];
+    let lbCurrent = 0;
+    let lastFocus = null;
+
+    function collectTriggers() {
+      triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+    }
+
+    function openLightbox(index) {
+      collectTriggers();
+      if (!triggers.length) return;
+      lbCurrent = (index + triggers.length) % triggers.length;
+      const t = triggers[lbCurrent];
+      lbImg.src        = t.getAttribute('data-lightbox-src') || t.getAttribute('href') || '';
+      lbImg.alt        = t.getAttribute('data-lightbox-alt') || '';
+      lbCaption.textContent = t.getAttribute('data-lightbox-caption') || '';
+      lbPrev.style.display = triggers.length > 1 ? '' : 'none';
+      lbNext.style.display = triggers.length > 1 ? '' : 'none';
+      lb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-lightbox-src]');
+      if (trigger) {
+        e.preventDefault();
+        lastFocus = trigger;
+        collectTriggers();
+        openLightbox(triggers.indexOf(trigger));
+      }
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', () => openLightbox(lbCurrent - 1));
+    lbNext.addEventListener('click', () => openLightbox(lbCurrent + 1));
+
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape')      closeLightbox();
+      if (e.key === 'ArrowRight')  openLightbox(lbCurrent + 1);
+      if (e.key === 'ArrowLeft')   openLightbox(lbCurrent - 1);
+    });
+  })();
+
+  // =========================================================
+  // VIDEO TESTIMONIAL MODAL
+  // =========================================================
+  (function() {
+    const modal = document.createElement('div');
+    modal.id        = 'gt-video-modal';
+    modal.className = 'gt-video-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Video testimonial');
+    modal.innerHTML = `
+      <div class="gt-video-modal__inner">
+        <button class="gt-video-modal__close" aria-label="Close video">&times;</button>
+        <div class="gt-video-modal__embed">
+          <iframe src="" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Testimonial video"></iframe>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    const modalIframe = modal.querySelector('iframe');
+    const modalClose  = modal.querySelector('.gt-video-modal__close');
+    let lastVideoFocus = null;
+
+    function openVideo(src) {
+      modalIframe.src = src;
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    function closeVideo() {
+      modalIframe.src = '';
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (lastVideoFocus) lastVideoFocus.focus();
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-video-src]');
+      if (trigger) {
+        e.preventDefault();
+        lastVideoFocus = trigger;
+        openVideo(trigger.getAttribute('data-video-src'));
+      }
+    });
+
+    modalClose.addEventListener('click', closeVideo);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideo(); });
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('is-open') && e.key === 'Escape') closeVideo();
+    });
+  })();
+
+  // =========================================================
+  // BACK TO TOP — smooth scroll + show/hide
+  // =========================================================
+  const backTop = document.querySelector('.gt-back-to-top');
+  if (backTop) {
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // =========================================================
+  // DARK / LIGHT MODE TOGGLE
+  // =========================================================
+  (function() {
+    const STORAGE_KEY = 'gt_theme';
+    const toggle      = document.getElementById('gt-theme-toggle');
+    const html        = document.documentElement;
+
+    // Apply saved preference immediately (also called inline in <head> to avoid FOUC)
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        html.setAttribute('data-theme', 'light');
+      } else {
+        html.removeAttribute('data-theme');
+      }
+    }
+
+    // Respect saved preference or OS preference
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      applyTheme('light');
+    }
+
+    // Toggle on button click
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const isLight = html.getAttribute('data-theme') === 'light';
+        const next    = isLight ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem(STORAGE_KEY, next);
+
+        // Announce to screen readers
+        toggle.setAttribute('aria-label',
+          next === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
+        );
+      });
+
+      // Sync toggle label with initial state
+      const initial = html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      toggle.setAttribute('aria-label',
+        initial === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
+      );
+    }
+
+    // Listen for OS-level preference changes (if no manual override)
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+        if (!localStorage.getItem(STORAGE_KEY)) {
+          applyTheme(e.matches ? 'light' : 'dark');
+        }
+      });
+    }
+  })();
+
 });
+

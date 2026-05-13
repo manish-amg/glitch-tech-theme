@@ -55,7 +55,7 @@ function gt_enqueue_assets() {
         'nonce' => wp_create_nonce( 'gt_nonce' ),
     ] );
 
-    // CSS
+    // CSS — registered but loaded non-blocking via style_loader_tag filter below
     wp_enqueue_style( 'gt-main',   get_template_directory_uri() . '/assets/css/main.css',   [], '1.0.0' );
     wp_enqueue_style( 'gt-glitch', get_template_directory_uri() . '/assets/css/glitch.css', [ 'gt-main' ], '1.0.0' );
 }
@@ -206,9 +206,57 @@ function gt_reading_time( $post_id = null ) {
 }
 
 // =========================================================
+// EDITOR STYLE
+// =========================================================
+add_action( 'after_setup_theme', function() {
+    add_editor_style( 'assets/css/editor-style.css' );
+} );
+
+// =========================================================
+// GOOGLE FONTS PRECONNECT
+// =========================================================
+add_action( 'wp_head', function() {
+    echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+}, 1 );
+
+// =========================================================
+// DEFER GLITCH.JS AND ANIMATIONS.JS
+// =========================================================
+add_filter( 'script_loader_tag', function( $tag, $handle, $src ) {
+    $defer = [ 'gt-glitch', 'gt-animations' ];
+    if ( in_array( $handle, $defer, true ) ) {
+        return str_replace( ' src=', ' defer src=', $tag );
+    }
+    return $tag;
+}, 10, 3 );
+
+// =========================================================
+// NON-BLOCKING CSS — load main.css + glitch.css as preload
+// with noscript fallback to avoid FOUC (critical CSS is inlined)
+// =========================================================
+add_filter( 'style_loader_tag', function( $tag, $handle, $href, $media ) {
+    $preload_handles = [ 'gt-main', 'gt-glitch' ];
+    if ( in_array( $handle, $preload_handles, true ) ) {
+        $preload = sprintf(
+            '<link rel="preload" href="%s" as="style" onload="this.onload=null;this.rel=\'stylesheet\'">' . "\n" .
+            '<noscript><link rel="stylesheet" href="%s"></noscript>' . "\n",
+            esc_url( $href ),
+            esc_url( $href )
+        );
+        return $preload;
+    }
+    return $tag;
+}, 10, 4 );
+
+// =========================================================
 // INCLUDES
 // =========================================================
+require_once get_template_directory() . '/inc/theme-options.php';
 require_once get_template_directory() . '/inc/cpt.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/ajax.php';
 require_once get_template_directory() . '/inc/helpers.php';
+require_once get_template_directory() . '/inc/shortcodes.php';
+require_once get_template_directory() . '/inc/notifications.php';
+require_once get_template_directory() . '/inc/admin.php';

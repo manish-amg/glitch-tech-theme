@@ -1,17 +1,29 @@
 <?php
 /**
  * Glitch Tech — Homepage Stats Section
- * Animated counter stats with GSAP ScrollTrigger.
+ * Animated counters. All content editable via Settings → Glitch Tech Settings → Homepage tab.
  *
  * @package GlitchTech
  */
 
-$stats = [
-    [ 'num' => 50,  'suffix' => '+', 'label' => __( 'Clients Served', 'glitch-tech' ) ],
-    [ 'num' => 120, 'suffix' => '+', 'label' => __( 'Projects Delivered', 'glitch-tech' ) ],
-    [ 'num' => 3,   'suffix' => '+', 'label' => __( 'Years of Glitch', 'glitch-tech' ) ],
-    [ 'num' => 98,  'suffix' => '%', 'label' => __( 'Client Satisfaction', 'glitch-tech' ) ],
+$default_stats = [
+    1 => [ 'num' => '50',  'suffix' => '+', 'label' => __( 'Clients Served',       'glitch-tech' ) ],
+    2 => [ 'num' => '120', 'suffix' => '+', 'label' => __( 'Projects Delivered',   'glitch-tech' ) ],
+    3 => [ 'num' => '3',   'suffix' => '+', 'label' => __( 'Years of Glitch',      'glitch-tech' ) ],
+    4 => [ 'num' => '98',  'suffix' => '%', 'label' => __( 'Client Satisfaction',  'glitch-tech' ) ],
 ];
+
+$stats = [];
+for ( $i = 1; $i <= 4; $i++ ) {
+    $num    = gt_option( 'gt_stat_' . $i . '_num',    $default_stats[ $i ]['num'] );
+    $suffix = gt_option( 'gt_stat_' . $i . '_suffix', $default_stats[ $i ]['suffix'] );
+    $label  = gt_option( 'gt_stat_' . $i . '_label',  $default_stats[ $i ]['label'] );
+    if ( $num || $label ) {
+        $stats[] = compact( 'num', 'suffix', 'label' );
+    }
+}
+
+if ( empty( $stats ) ) return;
 ?>
 
 <section class="gt-stats gt-scanlines" id="stats">
@@ -20,7 +32,8 @@ $stats = [
             <?php foreach ( $stats as $stat ) : ?>
                 <div class="gt-reveal">
                     <div class="gt-stat-num">
-                        <span data-counter="<?php echo esc_attr( $stat['num'] ); ?>" data-suffix="<?php echo esc_attr( $stat['suffix'] ); ?>">
+                        <span data-counter="<?php echo esc_attr( $stat['num'] ); ?>"
+                              data-suffix="<?php echo esc_attr( $stat['suffix'] ); ?>">
                             0<?php echo esc_html( $stat['suffix'] ); ?>
                         </span>
                     </div>
