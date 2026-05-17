@@ -252,6 +252,7 @@ add_filter( 'style_loader_tag', function( $tag, $handle, $href, $media ) {
 // =========================================================
 // INCLUDES
 // =========================================================
+require_once get_template_directory() . '/inc/security.php';
 require_once get_template_directory() . '/inc/theme-options.php';
 require_once get_template_directory() . '/inc/cpt.php';
 require_once get_template_directory() . '/inc/seo.php';

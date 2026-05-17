@@ -1,0 +1,74 @@
+# =========================================================
+# Glitch Tech — .htaccess Security Rules
+# MERGE these into /public_html/.htaccess ABOVE the # BEGIN WordPress block
+# =========================================================
+
+# --- Block XML-RPC completely ---
+<Files xmlrpc.php>
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# --- Protect wp-config.php ---
+<Files wp-config.php>
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# --- Protect .htaccess itself ---
+<Files .htaccess>
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# --- Disable directory browsing ---
+Options -Indexes
+
+# --- Block access to sensitive theme files ---
+<FilesMatch "\.(log|sql|sh|bak|swp|orig)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# --- Block access to hidden files (.git, .env, etc.) ---
+<FilesMatch "^\.">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# --- Block common exploit scanners ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block author enumeration scans
+    RewriteCond %{QUERY_STRING} author=\d [NC]
+    RewriteRule .* - [F,L]
+
+    # Block eval/base64 injections in query strings
+    RewriteCond %{QUERY_STRING} (eval\(|base64_decode|UNION.SELECT|<script) [NC]
+    RewriteRule .* - [F,L]
+
+    # Block known bad bots
+    RewriteCond %{HTTP_USER_AGENT} (acunetix|nessus|nikto|sqlmap|havij|masscan) [NC,OR]
+    RewriteCond %{HTTP_USER_AGENT} (libwww-perl|python-requests|curl\/[0-2]) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # Remove server fingerprint headers
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# --- Limit file upload size to 10MB ---
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+</IfModule>
