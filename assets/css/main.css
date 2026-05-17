@@ -340,9 +340,16 @@ h1, h2, h3, h4, h5, h6 {
   border-bottom:   1px solid var(--gt-border);
 }
 
-.gt-nav-logo img {
+.gt-nav-logo img,
+.custom-logo-link img,
+.custom-logo {
   height: 36px;
   width:  auto;
+}
+
+.custom-logo-link {
+  display:     flex;
+  align-items: center;
 }
 
 .gt-nav-logo-text {
@@ -2051,10 +2058,23 @@ textarea.gt-form-input {
 }
 
 @media (max-width: 480px) {
-  .gt-hero-ctas { flex-direction: column; align-items: flex-start; }
-  .gt-stats-grid { grid-template-columns: 1fr; }
-  .gt-btn { width: 100%; justify-content: center; }
-  .gt-team-grid { grid-template-columns: 1fr; }
+  .gt-hero-ctas           { flex-direction: column; align-items: flex-start; }
+  .gt-stats-grid          { grid-template-columns: 1fr; }
+  .gt-team-grid           { grid-template-columns: 1fr; }
+  /* Only make content-area buttons full-width, not nav/inline buttons */
+  .gt-hero-ctas .gt-btn,
+  .gt-contact-form .gt-btn,
+  .gt-onboarding-wrap .gt-btn,
+  .gt-search-form .gt-btn { width: 100%; justify-content: center; }
+  .gt-hero-headline       { letter-spacing: -1px; }
+  .gt-section             { padding: 60px 0; }
+  .gt-container           { padding: 0 16px; }
+}
+
+@media (max-width: 360px) {
+  .gt-nav                 { height: 60px; }
+  .gt-nav-logo-text       { font-size: 22px; }
+  .gt-hero                { padding: 100px 0 60px; }
 }
 
 /* =============================================

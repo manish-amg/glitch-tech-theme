@@ -257,10 +257,58 @@ function gt_schema_org() {
         ];
     }
 
+    // BreadcrumbList — for inner pages
+    if ( ! is_front_page() && ! is_home() ) {
+        $crumbs = [
+            [ 'name' => 'Home', 'url' => home_url( '/' ), 'pos' => 1 ],
+        ];
+        if ( is_singular() ) {
+            $crumbs[] = [ 'name' => get_the_title(), 'url' => get_permalink(), 'pos' => 2 ];
+        } elseif ( is_category() || is_tag() || is_archive() ) {
+            $crumbs[] = [ 'name' => get_the_archive_title(), 'url' => get_canonical_url(), 'pos' => 2 ];
+        }
+        if ( count( $crumbs ) > 1 ) {
+            $list_items = [];
+            foreach ( $crumbs as $c ) {
+                $list_items[] = [
+                    '@type'    => 'ListItem',
+                    'position' => $c['pos'],
+                    'name'     => $c['name'],
+                    'item'     => $c['url'],
+                ];
+            }
+            $schemas[] = [
+                '@context'        => 'https://schema.org',
+                '@type'           => 'BreadcrumbList',
+                'itemListElement' => $list_items,
+            ];
+        }
+    }
+
     foreach ( $schemas as $schema ) {
         echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
     }
 }
+
+// =========================================================
+// ROBOTS.TXT — custom rules via WordPress filter
+// =========================================================
+add_filter( 'robots_txt', 'gt_robots_txt', 10, 2 );
+function gt_robots_txt( $output, $public ) {
+    $site_url = home_url( '/' );
+    return "User-agent: *\n"
+         . "Disallow: /wp-admin/\n"
+         . "Disallow: /wp-login.php\n"
+         . "Disallow: /wp-includes/\n"
+         . "Disallow: /?s=\n"
+         . "Disallow: /search/\n"
+         . "Allow: /wp-admin/admin-ajax.php\n"
+         . "\n"
+         . "Sitemap: {$site_url}sitemap.xml\n";
+}
+
+// Disable WordPress's built-in sitemap in favour of ours
+add_filter( 'wp_sitemaps_enabled', '__return_false' );
 
 // =========================================================
 // XML SITEMAP

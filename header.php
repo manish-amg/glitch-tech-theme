@@ -84,15 +84,13 @@
 <header class="gt-nav" role="banner" id="site-header">
 
     <!-- Logo -->
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="gt-nav-logo" aria-label="<?php esc_attr_e( 'Glitch Tech — Home', 'glitch-tech' ); ?>">
-        <?php
-        if ( has_custom_logo() ) {
-            the_custom_logo();
-        } else {
-            echo '<span class="gt-nav-logo-text">GT<span>.</span></span>';
-        }
-        ?>
-    </a>
+    <?php if ( has_custom_logo() ) : ?>
+        <?php the_custom_logo(); ?>
+    <?php else : ?>
+        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="gt-nav-logo" aria-label="<?php esc_attr_e( 'Glitch Tech — Home', 'glitch-tech' ); ?>">
+            <span class="gt-nav-logo-text">GT<span>.</span></span>
+        </a>
+    <?php endif; ?>
 
     <!-- Desktop nav links -->
     <nav role="navigation" aria-label="<?php esc_attr_e( 'Primary Navigation', 'glitch-tech' ); ?>">
