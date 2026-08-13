@@ -7,10 +7,10 @@
  */
 
 $default_stats = [
-    1 => [ 'num' => '50',  'suffix' => '+', 'label' => __( 'Clients Served',       'glitch-tech' ) ],
-    2 => [ 'num' => '120', 'suffix' => '+', 'label' => __( 'Projects Delivered',   'glitch-tech' ) ],
-    3 => [ 'num' => '3',   'suffix' => '+', 'label' => __( 'Years of Glitch',      'glitch-tech' ) ],
-    4 => [ 'num' => '98',  'suffix' => '%', 'label' => __( 'Client Satisfaction',  'glitch-tech' ) ],
+    1 => [ 'num' => '60',   'suffix' => '+', 'label' => __( 'Clients Served',        'glitch-tech' ) ],
+    2 => [ 'num' => '60',   'suffix' => '+', 'label' => __( 'Websites Built',        'glitch-tech' ) ],
+    3 => [ 'num' => '20',   'suffix' => '+', 'label' => __( 'Apps Built',            'glitch-tech' ) ],
+    4 => [ 'num' => '10',   'suffix' => '+', 'label' => __( 'Years of Experience',   'glitch-tech' ) ],
 ];
 
 $stats = [];

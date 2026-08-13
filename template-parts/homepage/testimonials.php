@@ -43,33 +43,12 @@ if ( ! empty( $testimonials_query ) ) {
         ];
     }
 } else {
-    // Demo fallback — shown until real testimonials are added
-    $testimonials = [
-        [
-            'quote'     => __( 'Glitch Tech transformed our brand from invisible to unmissable. Our leads doubled within the first 3 months.', 'glitch-tech' ),
-            'author'    => 'Rohan Shrestha',
-            'byline'    => 'Founder, TravelNepal Co.',
-            'rating'    => 5,
-            'photo_url' => '',
-            'video_url' => '',
-        ],
-        [
-            'quote'     => __( "The website they built for us is not just beautiful — it's fast, converts, and ranks on Google. Worth every rupee.", 'glitch-tech' ),
-            'author'    => 'Priya Maharjan',
-            'byline'    => 'Owner, Himalayan Kitchen',
-            'rating'    => 5,
-            'photo_url' => '',
-            'video_url' => '',
-        ],
-        [
-            'quote'     => __( 'Their social media strategy grew our Instagram from 2K to 28K followers in 6 months. Phenomenal team.', 'glitch-tech' ),
-            'author'    => 'Anil Tamang',
-            'byline'    => 'Director, Kathmandu Apparel',
-            'rating'    => 5,
-            'photo_url' => '',
-            'video_url' => '',
-        ],
-    ];
+    // No real testimonials yet — hide the section rather than show fabricated quotes.
+    $testimonials = [];
+}
+
+if ( empty( $testimonials ) ) {
+    return;
 }
 ?>
 
