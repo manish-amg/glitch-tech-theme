@@ -20,15 +20,15 @@ $team_members = get_posts( [
 
 // About hero options
 $about_tag      = gt_option( 'gt_about_tag',      __( 'Who We Are', 'glitch-tech' ) );
-$about_h1_line1 = gt_option( 'gt_about_h1_line1', __( "Kathmandu's Most", 'glitch-tech' ) );
-$about_h1_line2 = gt_option( 'gt_about_h1_line2', __( 'Ambitious Agency', 'glitch-tech' ) );
-$about_tagline  = gt_option( 'gt_about_tagline',   __( 'Founded in Lalitpur, Glitch Tech exists to break the pattern of boring, forgettable marketing. We combine creative audacity with data precision to build brands that dominate.', 'glitch-tech' ) );
+$about_h1_line1 = gt_option( 'gt_about_h1_line1', __( 'We Create', 'glitch-tech' ) );
+$about_h1_line2 = gt_option( 'gt_about_h1_line2', __( 'What Matters', 'glitch-tech' ) );
+$about_tagline  = gt_option( 'gt_about_tagline',   __( 'Glitch Tech is a Nepal-based digital marketing and technology agency that revolves around people — understanding audiences before writing a single piece of strategy. We build marketing plans and products centered on people, designed to be impactful and leave a lasting impression on the brand.', 'glitch-tech' ) );
 
 // Mission section options
-$mission_tag    = gt_option( 'gt_about_mission_tag', __( 'Our Mission', 'glitch-tech' ) );
-$mission_h2     = gt_option( 'gt_about_mission_h2',  __( "We exist to elevate Nepal's creative economy", 'glitch-tech' ) );
-$mission_p1     = gt_option( 'gt_about_mission_p1',  __( "Nepal's businesses deserve world-class digital marketing. For too long, local brands have settled for cookie-cutter solutions from agencies that don't understand the Nepali market, culture, or digital behavior.", 'glitch-tech' ) );
-$mission_p2     = gt_option( 'gt_about_mission_p2',  __( "We're changing that. Glitch Tech combines international-grade strategy with deep local knowledge — building campaigns and brands that resonate with Nepali audiences while competing on a global standard.", 'glitch-tech' ) );
+$mission_tag    = gt_option( 'gt_about_mission_tag', __( 'What Sets Us Apart', 'glitch-tech' ) );
+$mission_h2     = gt_option( 'gt_about_mission_h2',  __( '10+ years of research-based marketing and development, built for Nepal', 'glitch-tech' ) );
+$mission_p1     = gt_option( 'gt_about_mission_p1',  __( "We're a dedicated digital marketing agency — not a generalist shop bolting marketing onto other services. That focus shows up in how we work: dedicated performance reporting with real data analysis, industry-standard tools and techniques, and a strategic support system that stays with a brand long after launch.", 'glitch-tech' ) );
+$mission_p2     = gt_option( 'gt_about_mission_p2',  __( "Every plan starts with research, not assumptions — audience behavior, market context, and platform data shape the strategy before a single creative is made. That's how we've delivered 60+ websites, 20+ apps, and campaigns for 60+ clients across Nepal's government, education, healthcare, real estate, hospitality, and tech sectors.", 'glitch-tech' ) );
 $mission_cta    = gt_option( 'gt_about_mission_cta_text', __( 'Work With Us →', 'glitch-tech' ) );
 $mission_cta_url = gt_option( 'gt_about_mission_cta_url', home_url( '/contact/' ) );
 
@@ -36,16 +36,18 @@ $mission_cta_url = gt_option( 'gt_about_mission_cta_url', home_url( '/contact/' 
 $team_tag = gt_option( 'gt_about_team_tag', __( 'The Team', 'glitch-tech' ) );
 $team_h2  = gt_option( 'gt_about_team_h2',  __( 'Meet the People Behind the Glitch', 'glitch-tech' ) );
 
-// Values — stored as gt_about_value_N_icon/title/desc
+// What Sets Us Apart — stored as gt_about_value_N_icon/title/desc (from GT Company Profile)
 $default_values = [
-    1 => [ '⚡', __( 'Speed',       'glitch-tech' ), __( 'We move fast. Your campaigns launch on time, every time.',              'glitch-tech' ) ],
-    2 => [ '🎯', __( 'Precision',   'glitch-tech' ), __( "Every decision is data-backed. We don't guess; we measure.",            'glitch-tech' ) ],
-    3 => [ '🔥', __( 'Boldness',    'glitch-tech' ), __( 'We challenge safe and predictable. Bold brands win.',                   'glitch-tech' ) ],
-    4 => [ '🤝', __( 'Partnership', 'glitch-tech' ), __( 'Your success is ours. We treat your business like our own.',           'glitch-tech' ) ],
+    1 => [ '🎯', __( 'Dedicated Digital Marketing Agency', 'glitch-tech' ), __( "Marketing is not a side offering — it's the entire discipline we've built around for over a decade.", 'glitch-tech' ) ],
+    2 => [ '📊', __( 'Dedicated Reporting with Data Analysis', 'glitch-tech' ), __( 'Every campaign ships with real KPI tracking, reach and engagement data, and trend analysis you can act on.', 'glitch-tech' ) ],
+    3 => [ '🛠️', __( 'Industry Standard Tools & Techniques', 'glitch-tech' ), __( 'We run on the same professional-grade platforms and workflows used by top-tier agencies worldwide.', 'glitch-tech' ) ],
+    4 => [ '⏱️', __( '10+ Years of Industry Experience', 'glitch-tech' ), __( 'A decade of campaigns across government, education, health, real estate, and tech in the Nepali market.', 'glitch-tech' ) ],
+    5 => [ '🤝', __( 'Strategic Support System', 'glitch-tech' ), __( "We stay embedded as a long-term partner, not a vendor that disappears after the invoice is paid.", 'glitch-tech' ) ],
+    6 => [ '🔬', __( 'Research-Based Marketing', 'glitch-tech' ), __( 'Strategy starts with real audience and market research — not guesswork or copy-paste templates.', 'glitch-tech' ) ],
 ];
 
 $values = [];
-for ( $i = 1; $i <= 4; $i++ ) {
+for ( $i = 1; $i <= 6; $i++ ) {
     $icon  = gt_option( 'gt_about_value_' . $i . '_icon',  $default_values[ $i ][0] );
     $title = gt_option( 'gt_about_value_' . $i . '_title', $default_values[ $i ][1] );
     $desc  = gt_option( 'gt_about_value_' . $i . '_desc',  $default_values[ $i ][2] );
