@@ -163,45 +163,81 @@ function gt_robots_meta() {
 // =========================================================
 // JSON-LD SCHEMA
 // =========================================================
+/**
+ * Build a valid FAQPage schema block from an array of ['q'=>..,'a'=>..] pairs.
+ * Used on the services page and on blog posts written in Q&A format for AEO.
+ */
+function gt_faq_schema( $faqs ) {
+    return [
+        '@context' => 'https://schema.org',
+        '@type'    => 'FAQPage',
+        'mainEntity' => array_map( function( $faq ) {
+            return [
+                '@type' => 'Question',
+                'name'  => $faq['q'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text'  => $faq['a'],
+                ],
+            ];
+        }, $faqs ),
+    ];
+}
+
+/**
+ * Extract H2-question / following-paragraph pairs from post content and
+ * turn them into FAQPage schema — used for AEO-structured blog posts.
+ */
+function gt_extract_faq_from_content( $content ) {
+    if ( ! preg_match_all( '/<h2>(.*?\?)<\/h2>\s*<p>(.*?)<\/p>/is', $content, $matches, PREG_SET_ORDER ) ) {
+        return [];
+    }
+    $faqs = [];
+    foreach ( $matches as $m ) {
+        $faqs[] = [
+            'q' => wp_strip_all_tags( $m[1] ),
+            'a' => wp_strip_all_tags( $m[2] ),
+        ];
+    }
+    return $faqs;
+}
+
 function gt_schema_org() {
     $schemas = [];
 
     // LocalBusiness — always
-    $local_business = [
+    // NOTE: streetAddress/geo are NOT SET below on purpose — a wrong NAP
+    // (name/address/phone) actively hurts local SEO. Set gt_address_1,
+    // gt_address_locality, gt_geo_lat, gt_geo_lng via theme options once
+    // the real registered address is confirmed.
+    $local_business = array_filter( [
         '@type'       => 'LocalBusiness',
         '@id'         => home_url( '/#business' ),
-        'name'        => 'Glitch Tech Pvt. Ltd.',
-        'description' => 'Creative digital marketing agency in Lalitpur, Kathmandu, Nepal specializing in web development, branding, social media marketing, and SEO.',
+        'name'        => 'Glitch Tech',
+        'description' => "Nepal-based digital marketing and technology agency — social media marketing, content production, branding, SEO, and website/app development. 10+ years' experience, 60+ clients served.",
         'url'         => 'https://theglitchtech.com',
-        'email'       => 'hello@theglitchtech.com',
-        'address'     => [
+        'email'       => gt_option( 'gt_email', 'glitchtech.ai@gmail.com' ),
+        'telephone'   => gt_option( 'gt_phone', '+977-9810300001' ),
+        'address'     => gt_option( 'gt_address_locality' ) ? array_filter( [
             '@type'           => 'PostalAddress',
-            'streetAddress'   => 'Lalitpur-10',
-            'addressLocality' => 'Lalitpur',
-            'addressRegion'   => 'Bagmati Province',
+            'streetAddress'   => gt_option( 'gt_address_1', '' ),
+            'addressLocality' => gt_option( 'gt_address_locality', '' ),
+            'addressRegion'   => gt_option( 'gt_address_region', '' ),
             'addressCountry'  => 'NP',
-        ],
-        'geo'         => [
+        ] ) : null,
+        'geo'         => ( gt_option( 'gt_geo_lat' ) && gt_option( 'gt_geo_lng' ) ) ? [
             '@type'     => 'GeoCoordinates',
-            'latitude'  => '27.6588',
-            'longitude' => '85.3247',
-        ],
-        'areaServed'  => 'Kathmandu Valley, Nepal',
-        'priceRange'  => 'NPR 25,000 - 500,000',
-        'telephone'   => gt_option( 'gt_phone', '+977 9800000000' ),
-        'aggregateRating' => [
-            '@type'       => 'AggregateRating',
-            'ratingValue' => '4.9',
-            'reviewCount' => '47',
-            'bestRating'  => '5',
-        ],
+            'latitude'  => gt_option( 'gt_geo_lat' ),
+            'longitude' => gt_option( 'gt_geo_lng' ),
+        ] : null,
+        'areaServed'  => 'Nepal',
         'sameAs'      => array_filter( [
-            gt_option( 'gt_social_facebook',  'https://www.facebook.com/theglitchtech' ),
-            gt_option( 'gt_social_instagram', 'https://www.instagram.com/theglitchtech' ),
-            gt_option( 'gt_social_linkedin',  'https://www.linkedin.com/company/theglitchtech' ),
+            gt_option( 'gt_social_facebook',  '' ),
+            gt_option( 'gt_social_instagram', '' ),
+            gt_option( 'gt_social_linkedin',  '' ),
             gt_option( 'gt_social_tiktok',    '' ),
         ] ),
-    ];
+    ] );
 
     if ( is_front_page() ) {
         $schemas[] = [
@@ -211,7 +247,7 @@ function gt_schema_org() {
                 [
                     '@type' => 'Organization',
                     '@id'   => home_url( '/#organization' ),
-                    'name'  => 'Glitch Tech Pvt. Ltd.',
+                    'name'  => 'Glitch Tech',
                     'url'   => 'https://theglitchtech.com',
                     'logo'  => [
                         '@type' => 'ImageObject',
@@ -234,19 +270,47 @@ function gt_schema_org() {
             'datePublished' => get_the_date( 'c' ),
             'dateModified'  => get_the_modified_date( 'c' ),
             'author'        => [ '@type' => 'Person', 'name' => get_the_author() ],
-            'publisher'     => [ '@type' => 'Organization', 'name' => 'Glitch Tech Pvt. Ltd.' ],
+            'publisher'     => [ '@type' => 'Organization', 'name' => 'Glitch Tech' ],
             'url'           => get_permalink(),
             'image'         => has_post_thumbnail() ? wp_get_attachment_url( get_post_thumbnail_id() ) : '',
             'description'   => gt_meta_description(),
         ];
+        // AEO: posts written in H2-question / paragraph-answer format get FAQPage schema too
+        $raw_content = get_post_field( 'post_content', get_queried_object_id() );
+        $post_faqs   = gt_extract_faq_from_content( apply_filters( 'the_content', $raw_content ) );
+        if ( ! empty( $post_faqs ) ) {
+            $schemas[] = gt_faq_schema( $post_faqs );
+        }
     } elseif ( is_page_template( 'page-services.php' ) ) {
         $schemas[] = [
             '@context' => 'https://schema.org',
             '@type'    => 'Service',
-            'name'     => 'Digital Marketing Services',
+            'name'     => 'Digital Marketing & Technology Services',
             'provider' => $local_business,
             'areaServed' => 'Nepal',
+            'hasOfferCatalog' => [
+                '@type' => 'OfferCatalog',
+                'name'  => 'Glitch Tech Services',
+                'itemListElement' => array_map( function( $name ) {
+                    return [
+                        '@type' => 'Offer',
+                        'itemOffered' => [ '@type' => 'Service', 'name' => $name ],
+                    ];
+                }, [
+                    'Social Media Marketing & Management',
+                    'Content Creation & Production',
+                    'Logo & Visual Identity',
+                    'Search Marketing — SEO & SEM',
+                    'Website & App Design, Development & Maintenance',
+                ] ),
+            ],
         ];
+        $schemas[] = gt_faq_schema( [
+            [ 'q' => 'What services does Glitch Tech offer?', 'a' => 'Glitch Tech is a Nepal-based digital marketing and technology agency offering social media marketing & management, content production (motion graphics, TVC, photoshoots, podcasts), logo & visual identity design, SEO & SEM, and website/app design, development & maintenance.' ],
+            [ 'q' => 'How long before I see results from digital marketing in Nepal?', 'a' => 'Paid search and social ads typically show measurable results within 2 to 4 weeks. SEO takes 3 to 6 months for significant organic ranking improvements. Social media growth accelerates noticeably within 30 to 60 days of consistent, research-based content.' ],
+            [ 'q' => 'Do you work with businesses outside Kathmandu?', 'a' => "Yes. Glitch Tech's client list spans Kathmandu, Butwal, and clients operating nationally, including government bodies. Digital services are location-independent." ],
+            [ 'q' => 'What industries has Glitch Tech worked with?', 'a' => 'Government and NGOs, education, healthcare, real estate, automobile, hospitality and tourism, product manufacturing, and technology, with 60+ clients served over 10+ years.' ],
+        ] );
     } elseif ( is_page_template( 'page-contact.php' ) ) {
         $schemas[] = [
             '@context' => 'https://schema.org',
